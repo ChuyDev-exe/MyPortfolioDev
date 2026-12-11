@@ -2,6 +2,6 @@
 const { href, title, class: className } = Astro.props;
 ---
 
-<a class:list={["flex h-auto text-white hover:text-[#51E4B8] cursor-pointer font-light", className || "text-sm sm:text-base"]} href={href} >
+<a class:list={["font-light text-fg transition-colors hover:text-accent", className]} href={href}>
 	{title}
 </a>

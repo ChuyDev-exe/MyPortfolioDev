@@ -13,50 +13,16 @@ interface Props {
 const { title, company, description, link, date } = Astro.props
 ---
 
-<div
-  class="relative w-full mx-4 sm:mx-12 pb-12 grid before:absolute before:left-[-20px] sm:before:left-[-35px] before:block before:h-full before:border-l-2 before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4"
->
-  <div class="relative pb-4 md:pb-12 md:col-span-2">
-    <div class="sticky top-24">
-      <span class="text-[#51E4B8] -left-[29px] sm:-left-[44px] absolute rounded-full text-5xl top-[-14px]"
-        >&bull;</span
-      >
-
-      <h3 class="text-xl font-bold text-[#51E4B8]">{title}</h3>
-      <h4 class="font-semibold text-lg sm:text-xl text-white">{company}</h4>
-      <time class="p-0 m-0 text-sm text-gray-400">{date}</time>
-    </div>
+<div class="grid gap-4 md:grid-cols-[2fr_3fr] md:gap-12">
+  <div>
+    <h3 class="text-xl font-medium">{title}</h3>
+    <p class="mt-1 text-muted">{company}</p>
+    <p class="label mt-3">{date}</p>
   </div>
-  <div class="relative flex flex-col gap-4 pb-4 text-gray-300 text-base leading-relaxed md:col-span-3 text-pretty">
-    <ul class="flex flex-col gap-2">
-      {description.map((item) => (
-        <li class="flex gap-2 text-sm text-gray-400 leading-relaxed">
-          <span class="text-[#51E4B8] mt-0.5 shrink-0 select-none">▸</span>
-          <span>{item}</span>
-        </li>
-      ))}
+  <div>
+    <ul class="flex flex-col gap-3 leading-relaxed text-muted">
+      {description.map((item) => <li>{item}</li>)}
     </ul>
-    {
-      link && (
-        <LinkInLine href={link}>
-          Saber más{" "}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-5 icon icon-tabler icon-tabler-chevron-right"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M9 6l6 6l-6 6" />
-          </svg>
-        </LinkInLine>
-      )
-    }
+    {link && <LinkInLine href={link}>Saber más</LinkInLine>}
   </div>
 </div>

@@ -1,4 +1,6 @@
 ---
+import Effects from "../components/Global/Effects.astro";
+import Header from "../components/Global/Header.astro";
 import "../styles/global.css";
 import "../styles/blog.css";
 import "@fontsource-variable/onest";
@@ -10,6 +12,8 @@ interface Props {
 	keywords?: string;
 	author?: string;
 	url?: string;
+	/** Página de artículo: atenúa el fondo y muestra el progreso de lectura */
+	reading?: boolean;
 }
 
 const { 
@@ -18,7 +22,8 @@ const {
 	image = "/blog-og-image.jpg",
 	keywords = "blog desarrollo web, tutoriales programación, JavaScript, React, ESP32, sistemas embebidos, tecnología",
 	author = "Jesus Velez Soto",
-	url = Astro.url.href
+	url = Astro.url.href,
+	reading = false
 } = Astro.props;
 ---
 
@@ -35,7 +40,7 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="robots" content="index, follow" />
 		<meta name="language" content="es" />
-		<meta name="theme-color" content="#51E4B8" />
+		<meta name="theme-color" content="#070809" />
 		
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="article" />
@@ -66,16 +71,6 @@ const {
 		<!-- Generator -->
 		<meta name="generator" content={Astro.generator} />
 		
-		<!-- Preload critical fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Allan&family=IM+Fell+Great+Primer+SC&family=Imperial+Script&family=Imprima&display=swap"
-			media="print"
-			onload="this.media='all'"
-		/>
-		
 		<!-- Blog-specific Schema Markup -->
 		<script type="application/ld+json" is:inline>
 		{
@@ -96,29 +91,12 @@ const {
 		}
 		</script>
 	</head>
-	<body class="min-h-screen">
-		<div class="max-w-screen-2xl mx-auto px-6 lg:px-8">
+	<body class:list={{ reading }}>
+		<Effects />
+		{reading && <div class="read-progress" aria-hidden="true"></div>}
+		<Header blog />
+		<div class="mx-auto max-w-6xl px-6 pt-24 pb-16 sm:pt-40 sm:pb-24">
 			<slot />
 		</div>
 	</body>
 </html>
-<style>
-	html {
-		scroll-behavior: smooth;
-	}
-
-	body {
-		font-family: "Onest Variable", system-ui, sans-serif;
-		background-color: #050d15;
-		overscroll-behavior: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
-	}
-
-	/* Bloques de código */
-
-</style>

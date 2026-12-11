@@ -1,0 +1,142 @@
+---
+// Loader y cuadrícula de puntos. Va al inicio del <body>; las animaciones están en src/scripts/motion.ts.
+const SIDE = 7;
+const mid = (SIDE - 1) / 2;
+const pads = Array.from({ length: SIDE * SIDE }, (_, i) =>
+	Math.hypot((i % SIDE) - mid, Math.floor(i / SIDE) - mid).toFixed(2)
+);
+---
+
+<script is:inline>
+	{
+		const root = document.documentElement.classList;
+		const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (!calm && !sessionStorage.getItem("visited")) root.add("loading");
+		root.add("js");
+		// Si el módulo de abajo no llega a cargar, nunca dejar el contenido oculto.
+		setTimeout(() => root.contains("ready") || root.remove("js", "loading"), 4000);
+	}
+</script>
+
+<div class="loader" role="status" aria-label="Cargando">
+	<div class="loader-grid">
+		{pads.map((d) => <i style={`--d:${d}`} />)}
+	</div>
+</div>
+
+<canvas class="dots" aria-hidden="true"></canvas>
+
+<script>
+	import { startMotion } from "../../scripts/motion";
+
+	const root = document.documentElement.classList;
+	root.add("ready");
+	const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	// ---------- Cuadrícula que se abre como lente alrededor del cursor ----------
+	const GAP = 32;
+	const RADIUS = 230;
+	const PUSH = 28;
+	const IDLE_MS = 2500;
+
+	const canvas = document.querySelector<HTMLCanvasElement>(".dots")!;
+	const ctx = canvas.getContext("2d")!;
+	let width = 0;
+	let height = 0;
+	let lastMove = -Infinity;
+	let lastScroll = scrollY;
+	let boost = 0; // 0 a 1 según la velocidad del scroll
+	let light = 1; // brillo de los puntos: baja sobre el texto si nadie mueve el cursor
+	const pointer = { x: 0, y: 0 };
+	const focus = { x: 0, y: 0 };
+
+	// En celular los puntos quedan detrás del texto: arriba y más tenues
+	const narrow = () => width < 640;
+
+	function idlePoint(time: number) {
+		return {
+			x: width * (0.68 + 0.14 * Math.sin(time / 2900)),
+			y: height * ((narrow() ? 0.2 : 0.4) + 0.16 * Math.cos(time / 3700)),
+		};
+	}
+
+	function resize() {
+		const dpr = Math.min(devicePixelRatio, 2);
+		width = innerWidth;
+		height = innerHeight;
+		canvas.width = width * dpr;
+		canvas.height = height * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		if (calm) {
+			Object.assign(focus, idlePoint(0));
+			paint();
+		}
+	}
+
+	function paint() {
+		ctx.clearRect(0, 0, width, height);
+
+		const glow = ctx.createRadialGradient(focus.x, focus.y, 0, focus.x, focus.y, RADIUS * 1.8);
+		glow.addColorStop(0, "rgb(237 237 236 / 0.075)");
+		glow.addColorStop(1, "rgb(237 237 236 / 0)");
+		ctx.fillStyle = glow;
+		ctx.fillRect(0, 0, width, height);
+
+		ctx.fillStyle = "#ededec";
+		const radius = RADIUS * (narrow() ? 0.7 : 1) * (1 + boost * 0.7);
+		const push = PUSH * (1 + boost);
+		for (let y = GAP / 2 - ((scrollY * 0.2) % GAP); y < height + GAP; y += GAP) {
+			for (let x = GAP / 2; x < width + GAP; x += GAP) {
+				const dx = x - focus.x;
+				const dy = y - focus.y;
+				const dist = Math.hypot(dx, dy) || 1;
+				const near = Math.max(0, 1 - dist / radius);
+				const k = near * near * (3 - 2 * near);
+				const size = 1.5 + k * 2.5;
+				ctx.globalAlpha = 0.12 + k * 0.8 * light;
+				ctx.fillRect(
+					x + (dx / dist) * k * push - size / 2,
+					y + (dy / dist) * k * push - size / 2,
+					size,
+					size
+				);
+			}
+		}
+		ctx.globalAlpha = 1;
+	}
+
+	function frame(time: number) {
+		const idle = time - lastMove > IDLE_MS;
+		const target = idle ? idlePoint(time) : pointer;
+		const speed = idle ? 0.02 : 0.12;
+		focus.x += (target.x - focus.x) * speed;
+		focus.y += (target.y - focus.y) * speed;
+		light += ((idle && scrollY > height / 2 ? 0.3 : narrow() ? 0.4 : 1) - light) * 0.05;
+		boost += (Math.min(1, Math.abs(scrollY - lastScroll) / 60) - boost) * 0.1;
+		lastScroll = scrollY;
+		paint();
+		requestAnimationFrame(frame);
+	}
+
+	resize();
+	addEventListener("resize", resize);
+	if (!calm) {
+		Object.assign(focus, idlePoint(0));
+		addEventListener("pointermove", (event) => {
+			pointer.x = event.clientX;
+			pointer.y = event.clientY;
+			lastMove = performance.now();
+		});
+		requestAnimationFrame(frame);
+	}
+
+	const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+	if (root.contains("loading")) {
+		const loaded = new Promise((resolve) => addEventListener("load", resolve, { once: true }));
+		await Promise.race([Promise.all([loaded, sleep(1300)]), sleep(3000)]);
+		sessionStorage.setItem("visited", "1");
+		root.replace("loading", "loaded");
+		await sleep(250);
+	}
+	startMotion();
+</script>

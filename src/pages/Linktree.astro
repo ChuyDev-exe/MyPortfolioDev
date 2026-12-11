@@ -1,62 +1,41 @@
 ---
 export const prerender = false;
 import Logo_m from "../components/Global/Logo_m.astro";
-import LayoutLink from "../layouts/LayoutLink.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<LayoutLink
+<Layout
+    bare
     title="Jesus Velez | Linktree"
     description="Todos los enlaces importantes de Jesus Velez - Full-Stack & Embedded Developer"
     keywords="Jesus Velez, Jesus Velez Soto, enlaces, links, linktree"
     author="Jesus Velez Soto"
 >
-    <!-- Animated background orbs -->
     <div
-        class="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
-        aria-hidden="true"
-    >
-        <div
-            class="orb orb-1 absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#51E4B8]/5 blur-[140px]"
-        >
-        </div>
-        <div
-            class="orb orb-2 absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#21554E]/8 blur-[120px]"
-        >
-        </div>
-        <div
-            class="orb orb-3 absolute top-[40%] left-[50%] w-[30%] h-[30%] rounded-full bg-[#51E4B8]/3 blur-[100px]"
-        >
-        </div>
-        <div
-            class="orb orb-4 absolute top-[60%] left-[10%] w-[25%] h-[25%] rounded-full bg-[#51E4B8]/4 blur-[80px]"
-        >
-        </div>
-    </div>
-
-    <div
-        class="flex flex-col items-center w-full max-w-sm md:max-w-md mx-auto px-5 sm:px-6 pt-1 sm:pt-12 pb-8 gap-3 sm:gap-4 animate-fade-in"
+        class="flex flex-col items-center w-full max-w-sm md:max-w-md mx-auto px-5 sm:px-6 pt-1 sm:pt-12 pb-12 gap-3 sm:gap-4"
     >
         <!-- Logo -->
-        <div class="w-full flex justify-center -mt-[13vh] mb-3 sm:-mt-0">
+        <div class="w-full mb-3 flex justify-center pt-16 sm:pt-0 max-sm:[&>section]:h-auto!">
             <Logo_m />
         </div>
 
         <!-- Tagline -->
         <p
-            class="text-base sm:text-lg text-center -mt-6 sm:-mt-8 mb-1 tracking-wide font-semibold text-white/80 drop-shadow-[0_0_12px_rgba(81,228,184,0.2)]"
+            class="-mt-6 mb-4 text-center font-mono text-sm text-muted sm:-mt-8 sm:text-base"
+            data-scramble
         >
             Full-Stack & Embedded Developer
         </p>
 
         <!-- Servicios -->
         <details
-            class="group overflow-hidden rounded-2xl border border-[#51E4B8]/25 bg-white/[0.02] backdrop-blur-sm transition-all duration-300 open:border-[#51E4B8]/50 open:shadow-[0_0_35px_rgba(81,228,184,0.12)]"
+            class="group w-full overflow-hidden rounded-xl border border-line bg-bg/70 transition-colors duration-200 open:border-fg/25"
         >
             <summary
-                class="flex cursor-pointer items-center gap-4 px-5 py-4 list-none [&::-webkit-details-marker]:hidden transition-colors duration-300 hover:bg-[#51E4B8]/5"
+                class="flex cursor-pointer items-center gap-4 px-5 py-4 list-none [&::-webkit-details-marker]:hidden transition-colors duration-200 hover:bg-raised"
             >
                 <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#51E4B8]/10 border border-[#51E4B8]/20 text-[#51E4B8]"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted"
                 >
                     <svg
                         class="w-5 h-5"
@@ -73,16 +52,16 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <h3 class="font-semibold text-white">Servicios Web</h3>
-                    <p class="text-xs text-gray-400 mt-0.5">
+                    <h3 class="font-medium">Servicios Web</h3>
+                    <p class="mt-0.5 text-sm text-muted">
                         Soluciones digitales, embebidas y automatización.
                     </p>
                 </div>
                 <div
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 border border-white/10 transition-all duration-300 group-open:rotate-180 group-open:bg-[#51E4B8]/10 group-open:border-[#51E4B8]/30"
+                    class="transition-transform duration-300 ease-out group-open:rotate-180"
                 >
                     <svg
-                        class="w-4 h-4 text-[#51E4B8]"
+                        class="w-4 h-4 text-dim"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -96,39 +75,39 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                 </div>
             </summary>
             <div
-                class="flex flex-col gap-2 px-5 pb-4 pt-4 sm:grid-cols-2 lg:grid-cols-3"
+                class="flex flex-col px-5 pb-3"
             >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Tarjetas de Lealtad</span
                 >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Desarrollo Web Personalizadas</span
                 >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Agendas Digitales Personalizadas</span
                 >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Menus Digitales con QR</span
                 >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Registro de Eventos</span
                 >
             </div>
         </details>
 
         <details
-            class="group overflow-hidden rounded-2xl border border-[#51E4B8]/25 bg-white/[0.02] backdrop-blur-sm transition-all duration-300 open:border-[#51E4B8]/50 open:shadow-[0_0_35px_rgba(81,228,184,0.12)]"
+            class="group w-full overflow-hidden rounded-xl border border-line bg-bg/70 transition-colors duration-200 open:border-fg/25"
         >
             <summary
-                class="flex cursor-pointer items-center gap-4 px-5 py-4 list-none [&::-webkit-details-marker]:hidden transition-colors duration-300 hover:bg-[#51E4B8]/5"
+                class="flex cursor-pointer items-center gap-4 px-5 py-4 list-none [&::-webkit-details-marker]:hidden transition-colors duration-200 hover:bg-raised"
             >
                 <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#51E4B8]/10 border border-[#51E4B8]/20 text-[#51E4B8]"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted"
                 >
                     <svg
                         class="w-5 h-5"
@@ -165,18 +144,18 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <h3 class="font-semibold text-white">
+                    <h3 class="font-medium">
                         Dispositivos Electronicos
                     </h3>
-                    <p class="text-xs text-gray-400 mt-0.5">
+                    <p class="mt-0.5 text-sm text-muted">
                         Soluciones digitales, embebidas y automatización.
                     </p>
                 </div>
                 <div
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 border border-white/10 transition-all duration-300 group-open:rotate-180 group-open:bg-[#51E4B8]/10 group-open:border-[#51E4B8]/30"
+                    class="transition-transform duration-300 ease-out group-open:rotate-180"
                 >
                     <svg
-                        class="w-4 h-4 text-[#51E4B8]"
+                        class="w-4 h-4 text-dim"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -190,19 +169,19 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                 </div>
             </summary>
             <div
-                class="flex flex-col gap-2 px-5 pb-4 pt-4 sm:grid-cols-2 lg:grid-cols-3"
+                class="flex flex-col px-5 pb-3"
             >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Control de Inventarios con Bots</span
                 >
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Portal de Conexion a Internet</span
                 >
 
                 <span
-                    class="rounded-xl border border-[#51E4B8]/20 bg-[#51E4B8]/8 px-3 py-2 text-xs font-medium text-[#51E4B8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#51E4B8]/50 hover:bg-[#51E4B8]/15"
+                    class="border-t border-line py-3 text-sm text-muted"
                     >Kioskos Touch Multiservicio</span
                 >
             </div>
@@ -210,7 +189,7 @@ import LayoutLink from "../layouts/LayoutLink.astro";
 
         <!-- Gradient divider -->
         <div
-            class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent my-0.5"
+            class="my-1 h-px w-full bg-line"
         >
         </div>
 
@@ -221,10 +200,10 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visitar mi Portfolio"
-                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-transparent text-gray-400 text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[#51E4B8]/25 hover:border-[#51E4B8]/50 hover:text-[#51E4B8] hover:shadow-[0_0_25px_-3px_rgba(81,228,184,0.4)] hover:-translate-y-1 active:scale-95"
+                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-line bg-bg/70 text-sm text-muted transition-[color,border-color,background-color,scale] duration-200 hover:border-fg/40 hover:bg-raised hover:text-fg active:scale-[0.98]"
             >
                 <svg
-                    class="w-4 h-4 shrink-0 transition-all duration-300 group-hover:scale-125"
+                    class="w-4 h-4 shrink-0 grayscale transition-[filter] duration-200 group-hover:grayscale-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
@@ -242,10 +221,10 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visitar mi perfil de GitHub"
-                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-transparent text-gray-400 text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[#51E4B8]/25 hover:border-[#51E4B8]/50 hover:text-[#51E4B8] hover:shadow-[0_0_25px_-3px_rgba(81,228,184,0.4)] hover:-translate-y-1 active:scale-95"
+                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-line bg-bg/70 text-sm text-muted transition-[color,border-color,background-color,scale] duration-200 hover:border-fg/40 hover:bg-raised hover:text-fg active:scale-[0.98]"
             >
                 <svg
-                    class="w-4 h-4 shrink-0 transition-all duration-300 group-hover:scale-125"
+                    class="w-4 h-4 shrink-0 grayscale transition-[filter] duration-200 group-hover:grayscale-0"
                     viewBox="0 0 1024 1024"
                     fill="none"
                     ><path
@@ -262,10 +241,10 @@ import LayoutLink from "../layouts/LayoutLink.astro";
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Conectar en LinkedIn"
-                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-transparent text-gray-400 text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[#51E4B8]/25 hover:border-[#51E4B8]/50 hover:text-[#51E4B8] hover:shadow-[0_0_25px_-3px_rgba(81,228,184,0.4)] hover:-translate-y-1 active:scale-95"
+                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-line bg-bg/70 text-sm text-muted transition-[color,border-color,background-color,scale] duration-200 hover:border-fg/40 hover:bg-raised hover:text-fg active:scale-[0.98]"
             >
                 <svg
-                    class="w-4 h-4 shrink-0 transition-all duration-300 group-hover:scale-125"
+                    class="w-4 h-4 shrink-0 grayscale transition-[filter] duration-200 group-hover:grayscale-0"
                     preserveAspectRatio="xMidYMid"
                     viewBox="0 0 256 256"
                     ><path
@@ -277,10 +256,10 @@ import LayoutLink from "../layouts/LayoutLink.astro";
             <a
                 href="/DevBlog"
                 aria-label="Leer mi Blog"
-                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-transparent text-gray-400 text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[#51E4B8]/25 hover:border-[#51E4B8]/50 hover:text-[#51E4B8] hover:shadow-[0_0_25px_-3px_rgba(81,228,184,0.4)] hover:-translate-y-1 active:scale-95"
+                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-line bg-bg/70 text-sm text-muted transition-[color,border-color,background-color,scale] duration-200 hover:border-fg/40 hover:bg-raised hover:text-fg active:scale-[0.98]"
             >
                 <svg
-                    class="w-4 h-4 shrink-0 transition-all duration-300 group-hover:scale-125"
+                    class="w-4 h-4 shrink-0 grayscale transition-[filter] duration-200 group-hover:grayscale-0"
                     viewBox="0 0 32 32"
                     fill="none"
                     aria-labelledby="tanukiHomeDesktop"
@@ -299,10 +278,10 @@ import LayoutLink from "../layouts/LayoutLink.astro";
             <a
                 href="mailto:jesus@jesusvelez.xyz"
                 aria-label="Enviarme un correo electrónico"
-                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-transparent text-gray-400 text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-[#51E4B8]/25 hover:border-[#51E4B8]/50 hover:text-[#51E4B8] hover:shadow-[0_0_25px_-3px_rgba(81,228,184,0.4)] hover:-translate-y-1 active:scale-95"
+                class="group flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-line bg-bg/70 text-sm text-muted transition-[color,border-color,background-color,scale] duration-200 hover:border-fg/40 hover:bg-raised hover:text-fg active:scale-[0.98]"
             >
                 <svg
-                    class="w-4 h-4 shrink-0 transition-all duration-300 group-hover:scale-125"
+                    class="w-4 h-4 shrink-0 grayscale transition-[filter] duration-200 group-hover:grayscale-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
@@ -317,42 +296,4 @@ import LayoutLink from "../layouts/LayoutLink.astro";
             </a>
         </div>
     </div>
-</LayoutLink>
-
-<style>
-    .orb {
-        animation: floatOrb 20s ease-in-out infinite;
-    }
-    .orb-1 {
-        animation-duration: 25s;
-        animation-delay: -2s;
-    }
-    .orb-2 {
-        animation-duration: 20s;
-        animation-delay: -5s;
-    }
-    .orb-3 {
-        animation-duration: 30s;
-        animation-delay: -10s;
-    }
-    .orb-4 {
-        animation-duration: 22s;
-        animation-delay: -7s;
-    }
-
-    @keyframes floatOrb {
-        0%,
-        100% {
-            transform: translate(0, 0) scale(1);
-        }
-        25% {
-            transform: translate(30px, -40px) scale(1.1);
-        }
-        50% {
-            transform: translate(-20px, 20px) scale(0.95);
-        }
-        75% {
-            transform: translate(40px, 30px) scale(1.05);
-        }
-    }
-</style>
+</Layout>

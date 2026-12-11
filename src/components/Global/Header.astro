@@ -1,0 +1,60 @@
+---
+import NavItem from "../NavItem.astro";
+
+interface Props {
+	blog?: boolean;
+}
+const { blog = false } = Astro.props;
+// El blog vive en su propio subdominio: en producción, el portafolio necesita URL absoluta.
+const home = blog && import.meta.env.PROD ? "https://jesusvelez.xyz" : "";
+const links = [
+	{ title: "Sobre mí", href: `${home}/about` },
+	{ title: "Experiencia", href: `${home}/#Experiencia` },
+	{ title: "Proyectos", href: `${home}/#Projects` },
+	{ title: "Blog", href: "/DevBlog" },
+];
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50 bg-linear-to-b from-bg from-60% to-transparent">
+	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:h-20">
+		<a href={`${home}/`} class="flex items-center gap-3 font-medium">
+			<span class="pad"></span>
+			Jesus Velez Soto
+		</a>
+		<nav class="hidden gap-8 sm:flex" aria-label="Navegación principal">
+			{links.map((link) => <NavItem {...link} class="text-sm" />)}
+		</nav>
+		<button
+			type="button"
+			popovertarget="mobile-menu"
+			class="-mr-3 flex size-11 flex-col items-center justify-center gap-2 sm:hidden"
+			aria-label="Abrir menú"
+		>
+			<span class="h-px w-6 bg-fg"></span>
+			<span class="h-px w-6 bg-fg"></span>
+		</button>
+	</div>
+</header>
+
+<div
+	id="mobile-menu"
+	popover
+	class="m-0 h-dvh max-h-none w-screen max-w-none flex-col justify-between bg-bg p-6 text-fg opacity-0 transition-[opacity,overlay,display] transition-discrete duration-300 open:flex open:opacity-100 starting:open:opacity-0"
+>
+	<button
+		type="button"
+		popovertarget="mobile-menu"
+		popovertargetaction="hide"
+		class="flex min-h-11 items-center self-end text-muted">Cerrar</button
+	>
+	<nav class="flex flex-col gap-6" aria-label="Menú móvil">
+		{links.map((link) => <NavItem {...link} class="text-5xl tracking-tight" />)}
+	</nav>
+</div>
+
+<script>
+	const menu = document.getElementById("mobile-menu");
+	menu?.addEventListener("click", (event) => {
+		if ((event.target as Element).closest("a")) menu.hidePopover();
+	});
+</script>

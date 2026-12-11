@@ -28,10 +28,11 @@ const EXPERIENCE = [
 ]
 ---
 
-<ol class="relative mt-16 w-full sm:w-[70%] flex flex-col">
+<ol class="timeline mt-10 sm:mt-16">
   {
     EXPERIENCE.map((experience) => (
-      <li class="w-full">
+      <li class="relative pb-12 pl-7 sm:pb-16 sm:pl-10 last:pb-0" data-reveal>
+        <span class="pad absolute top-2.5 left-0" />
         <ExperienceItem {...experience} />
       </li>
     ))

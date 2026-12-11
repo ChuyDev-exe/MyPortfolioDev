@@ -1,164 +1,137 @@
-import { useState, type ReactElement } from "react"
-import { 
-  TailwindCSS, 
-  AWS, 
-  Nextjs, 
-  AstroI, 
-  Cpp, 
-  TypeScript, 
-  RaspberryPI, 
-  Qt, 
-  Docker, 
-  LVGL,
-  Figma,
-  Microchip,
-  ST,
-  Espressif,
-  JavaScript,
-  GraphQL,
-  Bash,
-  ATMEL,
-  NXP,
-  Texas,
-  C,
-  Nginx,
-  Shopify,
-  WordPress,
-  SpringBoot,
-  React as ReactIcon,
-  Angular,
-  Java,
-  Go,
-  Redis,
-  Terraform,
-  Cloudflare,
-  CloudflareWorkers,
-  TanStack,
-  Postman,
-  N8n
-} from '../Tools/Icons';
+import { useState, type ComponentType } from "react"
+import * as Icon from "../Tools/Icons"
 
-type Tab = "Hardware" | "Languages"| "Frameworks" | "Tools"
+// Sin ícono se muestran las iniciales
+type Skill = [name: string, icon?: ComponentType<{ size?: string; width?: string; height?: string }>]
 
-interface TabItem {
-  id: Tab
-  label: string
-}
-
-interface ContentItem {
-  name: string
-  icon?: ReactElement
-}
-
-const tabs: TabItem[] = [
-  { id: "Hardware", label: "Hardware" },
-  { id: "Languages", label: "Languages" },
-  { id: "Frameworks", label: "Frameworks" },
-  { id: "Tools", label: "Tools" },
+const groups: { label: string; skills: Skill[] }[] = [
+  {
+    label: "Embebidos",
+    skills: [
+      ["Espressif", Icon.Espressif],
+      ["STM32", Icon.ST],
+      ["NXP", Icon.NXP],
+      ["Texas Instruments"],
+      ["Raspberry Pi", Icon.RaspberryPI],
+      ["AVR", Icon.ATMEL],
+      ["Microchip", Icon.Microchip],
+      ["BeagleBone"],
+      ["Arduino", Icon.Arduino],
+      ["Zephyr RTOS"],
+      ["FreeRTOS"],
+      ["Yocto"],
+    ],
+  },
+  {
+    label: "Lenguajes",
+    skills: [
+      ["C", Icon.C],
+      ["C++", Icon.Cpp],
+      ["Rust", Icon.Rust],
+      ["Go", Icon.Go],
+      ["Java", Icon.Java],
+      ["JavaScript", Icon.JavaScript],
+      ["TypeScript", Icon.TypeScript],
+      ["Python", Icon.Python],
+      ["C#", Icon.CSharp],
+      ["Bash", Icon.Bash],
+    ],
+  },
+  {
+    label: "Interfaces",
+    skills: [
+      ["React", Icon.React],
+      ["Next.js", Icon.Nextjs],
+      ["Angular", Icon.Angular],
+      ["Astro", Icon.AstroI],
+      ["TanStack", Icon.TanStack],
+      ["Tailwind CSS", Icon.TailwindCSS],
+      ["LVGL", Icon.LVGL],
+      ["Qt", Icon.Qt],
+      ["SDL"],
+      ["WebAssembly", Icon.WebAssembly],
+      ["Shopify", Icon.Shopify],
+      ["Figma", Icon.Figma],
+    ],
+  },
+  {
+    label: "Backend",
+    skills: [
+      ["Spring Boot", Icon.SpringBoot],
+      ["Node.js", Icon.Nodejs],
+      [".NET", Icon.DotNet],
+      ["GraphQL", Icon.GraphQL],
+      ["MySQL", Icon.MySQL],
+      ["MongoDB", Icon.MongoDB],
+      ["Redis", Icon.Redis],
+      ["WordPress", Icon.WordPress],
+      ["n8n", Icon.N8n],
+      ["Postman", Icon.Postman],
+      ["JUnit", Icon.JUnit],
+      ["Mockito"],
+    ],
+  },
+  {
+    label: "Cloud y DevOps",
+    skills: [
+      ["Linux", Icon.Linux],
+      ["Docker", Icon.Docker],
+      ["AWS", Icon.AWS],
+      ["Cloudflare", Icon.Cloudflare],
+      ["Cloudflare Workers", Icon.CloudflareWorkers],
+      ["Terraform", Icon.Terraform],
+      ["Nginx", Icon.Nginx],
+      ["Netlify", Icon.Netlify],
+      ["GitHub Actions", Icon.GithubActions],
+      ["Datadog", Icon.Datadog],
+      ["Git", Icon.Git],
+    ],
+  },
 ]
 
-const tabContent: Record<Tab, ContentItem[]> = {
-  Frameworks: [
-    { name: "LVGL", icon: <LVGL size='100%' /> },
-    { name: "Qt", icon: <Qt size='100%' /> },
-    { name: "React", icon: <ReactIcon size='100%' /> },
-    { name: "Angular", icon: <Angular size='100%' /> },
-    { name: "SpringBoot", icon: <SpringBoot size='100%' /> },
-    { name: "Next JS", icon: <Nextjs size='100%' /> },
-    { name: "Astro", icon: <AstroI size='100%' /> },
-    { name: "TanStack", icon: <TanStack size='100%' /> },
-  ],
-  Languages: [
-    { name: "C++", icon: <Cpp size='100%' /> },
-    { name: "C", icon: <C size='100%' /> },
-    { name: "Java", icon: <Java width='100%' height='100%' /> },
-    { name: "Javascript", icon: <JavaScript size='100%' /> },
-    { name: "TypeScript", icon: <TypeScript size='100%' /> },
-    { name: "Go", icon: <Go size='100%' /> },
-  ],
-  Hardware: [
-    { name: "Espressif", icon: <Espressif size='100%' /> },
-    { name: "STMicroelectronics", icon: <ST size='100%' /> },
-    { name: "NXP", icon: <NXP width="100%" height="100%" /> },
-    { name: "Texas Instruments", icon: <Texas size='100%' /> },
-    { name: "RaspberryPi", icon: <RaspberryPI size='100%' /> },
-    { name: "AVR", icon: <ATMEL size='100%' /> },
-    { name: "Microchip", icon: <Microchip size='100%' /> },
-  ],
-  Tools: [
-    { name: "Tailwind CSS", icon: <TailwindCSS size='100%' /> },
-    { name: "Bash", icon: <Bash size='100%' /> },
-    { name: "Docker", icon: <Docker size='100%' /> },
-    { name: "GraphQL", icon: <GraphQL size='100%' /> },
-    { name: "Wordpress", icon: <WordPress size='100%' /> },
-    { name: "Nginx", icon: <Nginx size='100%' /> },
-    { name: "Shopify", icon: <Shopify size='100%' /> },
-    { name: "Redis", icon: <Redis size='100%' /> },
-    { name: "AWS", icon: <AWS size='100%' /> },
-    { name: "Figma", icon: <Figma size='100%' /> },
-    { name: "Terraform", icon: <Terraform size='100%' /> },
-    { name: "Cloudflare", icon: <Cloudflare size='100%' /> },
-    { name: "Cloudflare Workers", icon: <CloudflareWorkers size='100%' /> },
-    { name: "n8n", icon: <N8n size='100%' /> },
-    { name: "Postman", icon: <Postman size='100%' /> },
-  ]
-}
-
-// Helper to render icons with consistent sizing
-const SkillCard = ({ item, index }: { item: ContentItem; index: number }) => (
-  <div 
-    className="group flex flex-col items-center justify-center gap-2 sm:gap-4 p-3 sm:p-4 rounded-2xl transition-all duration-300 hover:bg-white/5 opacity-0 animate-fade-up"
-    style={{ 
-      animationDelay: `${index * 50}ms`,
-      animationFillMode: 'forwards'
-    }}
-  >
-    <div className="w-12 h-12 sm:w-8 sm:h-8 flex items-center justify-center text-gray-500 group-hover:text-[#51E4B8] transition-all duration-500 group-hover:scale-110 filter grayscale group-hover:grayscale-0">
-      {item.icon || <span className="text-2xl font-bold">{item.name[0]}</span>}
-    </div>
-    <span className="text-xs sm:text-base font-medium text-gray-500 group-hover:text-white transition-colors duration-300 text-center">
-      {item.name}
-    </span>
-  </div>
-)
-
 export default function TabsComponent() {
-  const [activeTab, setActiveTab] = useState<Tab>("Frameworks")
+  const [active, setActive] = useState(0)
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-12">
-      {/* Tabs Navigation */}
-      <div className="flex justify-center mb-8 sm:mb-16">
-        <div className="inline-flex flex-wrap justify-center gap-2 p-1.5 bg-white/5 rounded-3xl sm:rounded-full border border-white/10 backdrop-blur-sm">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`
-                px-3 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-base font-medium transition-all duration-300
-                ${activeTab === tab.id 
-                  ? "bg-[#51E4B8] text-[#0a0a0a] shadow-[0_0_20px_-5px_#51E4B8]" 
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
-                }
-              `}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+    <div className="mt-8 lg:mt-12 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-12">
+      {/* En celular, las pestañas son una tira que se desliza de lado */}
+      <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-6 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:p-0">
+        {groups.map(({ label, skills }, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={active === index}
+            onClick={(event) => {
+              setActive(index)
+              event.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" })
+            }}
+            className="group flex min-h-11 flex-none cursor-pointer items-center gap-3 rounded-lg border border-line px-4 text-muted transition-colors hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg lg:min-h-16 lg:justify-between lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:text-lg lg:aria-pressed:border-accent lg:aria-pressed:bg-transparent lg:aria-pressed:text-fg"
+          >
+            {label}
+            <span className="font-mono text-xs opacity-60">{skills.length}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Content Area */}
-      <div className="min-h-[400px]">
-          <div
-            key={activeTab}
-            className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-10"
+      {/* Celular: 4 filas de 6rem. Desde sm: 3 de 8rem. Siempre 24rem, así la página no salta al cambiar de pestaña */}
+      <ul key={active} className="grid min-h-96 grid-cols-3 content-start pt-px pl-px sm:grid-cols-4">
+        {groups[active].skills.map(([name, Svg], index) => (
+          <li
+            key={name}
+            className="skill relative -mt-px -ml-px flex h-24 animate-fade-up flex-col items-center justify-center gap-3 border border-line bg-bg/60 px-2 text-center sm:h-32 sm:items-start sm:justify-between sm:p-4 sm:text-left"
+            style={{ animationDelay: `${index * 35}ms` }}
           >
-            {tabContent[activeTab].map((item, index) => (
-              <SkillCard key={item.name} item={item} index={index} />
-            ))}
-          </div>
-      </div>
-    </section>
+            <span className="skill-icon flex size-8 items-center justify-center sm:size-9">
+              {Svg ? (
+                <Svg size="100%" width="100%" height="100%" />
+              ) : (
+                <span aria-hidden="true" className="font-mono text-xl">{name.split(" ").map((word) => word[0]).join("")}</span>
+              )}
+            </span>
+            <span className="text-xs leading-tight text-muted sm:text-sm">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

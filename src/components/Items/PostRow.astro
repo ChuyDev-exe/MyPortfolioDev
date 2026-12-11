@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	post: CollectionEntry<"posts">;
+	/** Posición en la lista, para escalonar la entrada */
+	index: number;
+}
+const { post, index } = Astro.props;
+const { title, date, description, tags } = post.data;
+const minutes = Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 200));
+---
+
+<li data-reveal style={`--i:${index % 6}`}>
+	<a
+		href={`/Blog/${post.id}`}
+		class="row grid gap-x-12 gap-y-3 border-t border-line py-6 sm:py-8 md:grid-cols-[8rem_1fr_8rem]"
+	>
+		<time class="label pt-1.5" datetime={date.toISOString()}>
+			{date.toLocaleDateString("es-MX", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}
+		</time>
+		<div>
+			<h3 class="post-title w-fit text-xl sm:text-2xl leading-snug font-medium tracking-tight">{title}</h3>
+			<p class="mt-2 max-w-2xl leading-relaxed text-muted">{description}</p>
+			<p class="label mt-4">{tags.slice(0, 3).join(" · ")}</p>
+		</div>
+		<p class="label pt-1.5 md:text-right">{minutes} min</p>
+	</a>
+</li>
+
+<script>
+	// El título de la fila viaja hasta el encabezado del artículo (view transition)
+	document.addEventListener("click", (event) => {
+		const row = (event.target as Element).closest("a.row");
+		if (!row) return;
+		document.querySelectorAll<HTMLElement>(".post-title").forEach((title) => {
+			title.style.viewTransitionName = row.contains(title) ? "post-title" : "";
+		});
+	});
+</script>

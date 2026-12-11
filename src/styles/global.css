@@ -1,66 +1,358 @@
 @import "tailwindcss";
 
 @theme {
-  --animate-fade-up: fadeUp 0.8s ease-out;
-  --animate-fade-in: fadeIn 0.6s ease-out;
-  --animate-slide-in: slideIn 0.7s ease-out;
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
-  @keyframes fadeUp {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --color-bg: #070809;
+  --color-raised: #0f1112;
+  --color-fg: #ededec;
+  --color-muted: #a6aaad;
+  --color-dim: #7f8488;
+  --color-line: rgb(237 237 236 / 0.11);
+  --color-accent: #51e4b8;
 
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.5s var(--ease-out) both;
 
-  @keyframes slideIn {
-    0% {
+  @keyframes fade-up {
+    from {
       opacity: 0;
-      transform: translateX(-20px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
+      transform: translateY(12px);
     }
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #050d15;
-}
-::-webkit-scrollbar-thumb {
-  background: #21554e;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #51e4b8;
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-color: #33383b var(--color-bg);
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 }
 
-/* Text selection */
-::selection {
-  background: #51e4b8;
-  color: #050d15;
+@layer components {
+  .section-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-dim);
+  }
+
+  /* El pad de la protoboard: marca, viñeta y loader */
+  .pad {
+    display: inline-block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      border-color 0.18s,
+      scale 0.18s;
+  }
+  .btn:hover {
+    border-color: var(--color-fg);
+  }
+  .btn:active {
+    scale: 0.98;
+  }
+  .btn-primary {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .field {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-raised);
+    transition: border-color 0.18s;
+  }
+  .field::placeholder {
+    color: var(--color-dim);
+  }
+  .field:focus {
+    border-color: var(--color-fg);
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-dim);
+    text-underline-offset: 4px;
+    transition: color 0.18s;
+  }
+  .text-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* Listas: al apuntar a una fila, las demás se atenúan */
+  .rows .row {
+    transition: opacity 0.25s;
+  }
+  .rows .row h3 {
+    transition: translate 0.35s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .rows:hover .row:not(:hover) {
+      opacity: 0.4;
+    }
+    .rows .row:hover h3 {
+      translate: 8px 0;
+    }
+  }
+
+  .timeline {
+    position: relative;
+  }
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 2.5px;
+    width: 1px;
+    background: var(--color-line);
+  }
+  .timeline::after {
+    background: var(--color-accent);
+    transform-origin: top;
+    scale: 1 var(--progress, 0); /* GSAP lo anima con el scroll */
+  }
+
+  /* Proyectos: cada tarjeta se queda fija y la siguiente la cubre */
+  @media (min-height: 720px), (min-width: 768px) and (min-height: 640px) {
+    .stack li {
+      position: sticky;
+      top: calc(5rem + var(--n) * 0.4rem);
+    }
+    .stack li:focus-within {
+      z-index: 1;
+    }
+  }
+
+  /* Skills: con cursor, el ícono toma color y se enciende un pad. En táctil siempre hay color. */
+  .skill::after {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    scale: 0;
+    transition: scale 0.25s var(--ease-out);
+  }
+  .skill-icon {
+    transition:
+      filter 0.25s,
+      translate 0.25s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .skill-icon {
+      filter: grayscale(1) brightness(1.6);
+    }
+    .skill:hover .skill-icon {
+      filter: none;
+      translate: 0 -3px;
+    }
+    .skill:hover::after {
+      scale: 1;
+    }
+  }
+
+  .dots {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .reading .dots {
+    opacity: 0.4;
+  }
+
+  .read-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 2px;
+    background: var(--color-accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
 }
 
-/* Focus visible */
-:focus-visible {
-  outline: 2px solid #51e4b8;
-  outline-offset: 2px;
-  border-radius: 4px;
+/* ---------- Loader (solo la primera visita de la sesión) ---------- */
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-content: center;
+  background: var(--color-bg);
+}
+.loading .loader,
+.loaded .loader {
+  display: grid;
+}
+.loading body {
+  overflow: hidden;
+}
+.loaded .loader {
+  animation: loader-out 0.8s var(--ease-out) forwards;
+}
+.loader-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 4px);
+  gap: 14px;
+}
+.loader-grid i {
+  height: 4px;
+  background: var(--color-fg);
+  animation: pad 1.1s calc(var(--d) * 110ms) ease-in-out infinite both;
+}
+@keyframes pad {
+  0%,
+  70%,
+  100% {
+    opacity: 0.12;
+    scale: 0.6;
+  }
+  30% {
+    opacity: 1;
+    scale: 1.3;
+  }
+}
+@keyframes loader-out {
+  to {
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Transición entre páginas ---------- */
+@view-transition {
+  navigation: auto;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: page-out 0.2s ease both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.5s var(--ease-out) both;
+}
+::view-transition-group(post-title) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* ---------- Texto y scroll (las animaciones están en src/scripts/motion.ts) ---------- */
+main,
+footer {
+  overflow-x: clip;
+}
+
+/* SplitText recorta cada letra: el margen deja sitio a acentos y colas (Ú, y, g) */
+.char-mask {
+  overflow-x: visible !important;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+/* .js lo pone Effects.astro: sin JavaScript todo se ve desde el inicio */
+@media (prefers-reduced-motion: no-preference) {
+  .js :is([data-reveal], [data-split]) {
+    opacity: 0;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s var(--ease-out),
+      content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
